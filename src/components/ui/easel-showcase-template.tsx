@@ -201,7 +201,15 @@ const SLIDES = [
   { idx: 19, alt: "Away Day — Bengaluru FC at Sarusajai Stadium" },
   { idx: 21, alt: "A Clash in the Clouds — NorthEast United vs Bengaluru FC" },
 ]
-const CLIENTS = ["Bengaluru FC", "BFC Soccer Schools", "JSW Sports", "CricTracker", "SBL Knowledge", "Grow With The Game"]
+const B = import.meta.env.BASE_URL
+const CLIENTS: Array<{ name: string; logo?: string; hideLabel?: boolean; icon: keyof typeof ICON }> = [
+  { name: "Bengaluru FC", logo: B + "logos/bengaluru-fc.png", icon: "globe" },
+  { name: "JSW Sports", logo: B + "logos/jsw-sports.png", hideLabel: true, icon: "grid" },
+  { name: "BFC Soccer Schools", logo: B + "logos/bengaluru-fc.png", icon: "spark" },
+  { name: "CricTracker", icon: "eye" },
+  { name: "SBL Knowledge", icon: "heart" },
+  { name: "Grow With The Game", icon: "pen" },
+]
 const NAV = ["Selected Work", "Start a project", "Experience", "Contact", "Process", "Archive"]
 
 // line-art doodles: one path set per icon, drawn on a 24-unit grid
@@ -789,10 +797,14 @@ export default function EaselShowcaseTemplate({
         <div className="ea-logos" aria-label="Teams and studios">
           <div className="ea-logos-track">
             {[0, 1].map((rep) =>
-              CLIENTS.map((c, i) => (
-                <span key={rep + c} className="ea-logo-item" aria-hidden={rep === 1}>
-                  <Svg d={[ICON.globe, ICON.spark, ICON.grid, ICON.eye, ICON.heart, ICON.pen][i]} size={18} />
-                  {c}
+              CLIENTS.map((c) => (
+                <span key={rep + c.name} className="ea-logo-item" aria-hidden={rep === 1}>
+                  {c.logo ? (
+                    <img src={c.logo} alt={c.hideLabel ? c.name : ""} className={"ea-logo-img" + (c.hideLabel ? " ea-logo-wordmark" : "")} />
+                  ) : (
+                    <Svg d={ICON[c.icon]} size={18} />
+                  )}
+                  {!c.hideLabel && c.name}
                 </span>
               )),
             )}
@@ -1370,7 +1382,10 @@ const CSS =
   ".ea-mini-arrows button:disabled{opacity:.3;cursor:default}" +
   ".ea-logos{margin-top:clamp(36px,6vh,60px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}" +
   ".ea-logos-track{display:flex;width:max-content;animation:ea-marq 28s linear infinite}" +
-  ".ea-logo-item{display:inline-flex;align-items:center;gap:8px;padding:0 clamp(28px,3.4vw,50px);font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.02em;color:var(--mute);opacity:.7;white-space:nowrap}" +
+  ".ea-logo-item{display:inline-flex;align-items:center;gap:10px;padding:0 clamp(28px,3.4vw,50px);font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.02em;color:var(--mute);opacity:.85;white-space:nowrap}" +
+  ".ea-logo-img{height:30px;width:auto;object-fit:contain;border-radius:6px;display:block}" +
+  ".ea-logo-wordmark{height:32px}" +
+  ".ea-dark .ea-logo-img{background:rgba(255,255,255,.92);padding:3px 7px}" +
   "@keyframes ea-marq{to{transform:translate3d(-50%,0,0)}}" +
   // whether
   ".ea-whether{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;z-index:1}" +
