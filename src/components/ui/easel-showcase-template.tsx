@@ -209,7 +209,7 @@ const CLIENTS: Array<{ name: string; logo?: string; icon: keyof typeof ICON }> =
   { name: "CricTracker", logo: B + "logos/crictracker.png", icon: "eye" },
   { name: "SBL Knowledge", logo: B + "logos/sbl.png", icon: "heart" },
 ]
-const NAV = ["Selected Work", "Start a project", "Experience", "Contact", "Process", "Archive"]
+const NAV = ["Works", "Start a project", "Experience", "Contact", "Process", "Archive"]
 
 // line-art doodles: one path set per icon, drawn on a 24-unit grid
 const DOODLES = [
@@ -290,6 +290,9 @@ export interface EaselShowcaseTemplateProps {
   email?: string
   /** where the pictures live; defaults to the component site */
   assetBase?: string
+  dark?: boolean
+  onToggleDark?: () => void
+  onNavigateWorks?: () => void
   className?: string
   style?: CSSProperties
 }
@@ -298,6 +301,9 @@ export default function EaselShowcaseTemplate({
   height = "100svh",
   email = PROFILE.email,
   assetBase: _assetBase,
+  dark: controlledDark,
+  onToggleDark,
+  onNavigateWorks,
   className,
   style,
 }: EaselShowcaseTemplateProps) {
@@ -333,7 +339,18 @@ export default function EaselShowcaseTemplate({
   const [slide, setSlide] = useState(0)
   const [arc, setArc] = useState(0)
   const [liked, setLiked] = useState(false)
-  const [dark, setDark] = useState(false)
+  const [internalDark, setInternalDark] = useState(false)
+  const dark = controlledDark ?? internalDark
+  const toggleDark = () => {
+    if (onToggleDark) onToggleDark()
+    else setInternalDark((d) => !d)
+  }
+  const goWorks = (e: { preventDefault: () => void }) => {
+    if (onNavigateWorks) {
+      e.preventDefault()
+      onNavigateWorks()
+    }
+  }
 
   useEffect(() => {
     const root = rootRef.current
@@ -649,19 +666,22 @@ export default function EaselShowcaseTemplate({
         <nav className="ea-links" aria-label="Main">
           {NAV.map((l, i) => {
             const href =
-              i === 0
-                ? "#work"
+              i === 0 || i === 5
+                ? "#/works"
                 : i === 1
                   ? "#story"
                   : i === 2
                     ? "#experience"
                     : i === 3
                       ? mail
-                      : i === 4
-                        ? "#process"
-                        : "#archive"
+                      : "#process"
             return (
-              <a key={l} className="ea-link" href={href}>
+              <a
+                key={l}
+                className="ea-link"
+                href={href}
+                onClick={i === 0 || i === 5 ? goWorks : undefined}
+              >
                 {i === 1 && <i className="ea-dot" aria-hidden="true" />}
                 {l}
               </a>
@@ -672,7 +692,7 @@ export default function EaselShowcaseTemplate({
           <a className="ea-round" href={mail} aria-label="Write to Hariharan Sekar">
             <Svg d={ICON.user} size={15} />
           </a>
-          <button type="button" className="ea-round" aria-label={dark ? "Light theme" : "Dark theme"} aria-pressed={dark} onClick={() => setDark((d) => !d)}>
+          <button type="button" className="ea-round" aria-label={dark ? "Light theme" : "Dark theme"} aria-pressed={dark} onClick={toggleDark}>
             <Svg d={ICON.sun} size={15} />
           </button>
         </div>
@@ -693,7 +713,7 @@ export default function EaselShowcaseTemplate({
                 <a className="ea-btn" href={mail}>
                   Work with me
                 </a>
-                <a className="ea-ghost" href="#work">
+                <a className="ea-ghost" href="#/works" onClick={goWorks}>
                   Explore work
                 </a>
               </div>
@@ -761,9 +781,9 @@ export default function EaselShowcaseTemplate({
             <span className="ea-more" aria-hidden="true">
               <Svg d={ICON.dots} size={18} stroke={3} />
             </span>
-            <a className="ea-watch" href="#archive">
+            <a className="ea-watch" href="#/works" onClick={goWorks}>
               <Svg d={ICON.play} size={9} fill="currentColor" stroke={0} />
-              Archive
+              All Works
             </a>
             <div className="ea-arrows">
               <button type="button" aria-label="Previous picture" onClick={() => setSlide((s) => (s + SLIDES.length - 1) % SLIDES.length)}>
@@ -968,7 +988,7 @@ export default function EaselShowcaseTemplate({
                 </div>
                 <h3 className="ea-h4">Bengaluru FC — Matchday &amp; Club</h3>
                 <p className="ea-small">Pre-match, in-game and post-match social creatives, club announcements and marketing visuals for JSW Sports.</p>
-                <a className="ea-chipbtn" href="#archive">
+                <a className="ea-chipbtn" href="#/works" onClick={goWorks}>
                   See matchday work
                 </a>
               </article>
@@ -990,7 +1010,7 @@ export default function EaselShowcaseTemplate({
                 </div>
                 <h3 className="ea-h4">BFC Soccer Schools — Grow With The Game</h3>
                 <p className="ea-small">Marketing campaign creatives, posters and digital ads promoting football programmes, seasonal initiatives and enrolments.</p>
-                <a className="ea-chipbtn" href="#archive">
+                <a className="ea-chipbtn" href="#/works" onClick={goWorks}>
                   View campaigns
                 </a>
               </article>
@@ -1035,7 +1055,7 @@ export default function EaselShowcaseTemplate({
               </div>
             </div>
             <div className="ea-market-right" data-rv>
-              <a className="ea-viewall" href="#archive">
+              <a className="ea-viewall" href="#/works" onClick={goWorks}>
                 View All
               </a>
               <div className="ea-rail">
@@ -1205,7 +1225,7 @@ export default function EaselShowcaseTemplate({
                 of new work
               </h3>
               <p className="ea-small">Every matchday poster, campaign frame and club creative, filed in one place.</p>
-              <a className="ea-btn" href="#archive">
+              <a className="ea-btn" href="#/works" onClick={goWorks}>
                 Archives
               </a>
             </div>
@@ -1242,7 +1262,7 @@ export default function EaselShowcaseTemplate({
               <a href={mail}>Contact</a>
             </li>
             <li><a href="#process">Process</a></li>
-            <li><a href="#archive">Archive</a></li>
+            <li><a href="#/works" onClick={goWorks}>Archive</a></li>
           </ul>
           <ul>
             <li>Core Skills</li>
