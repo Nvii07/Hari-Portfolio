@@ -205,7 +205,7 @@ const B = import.meta.env.BASE_URL
 const CLIENTS: Array<{ name: string; logo?: string; icon: keyof typeof ICON }> = [
   { name: "Bengaluru FC", logo: B + "logos/bengaluru-fc.png", icon: "globe" },
   { name: "JSW Sports", logo: B + "logos/jsw-sports.png", icon: "grid" },
-  { name: "BFC Soccer Schools", icon: "spark" },
+  { name: "BFC Soccer Schools", logo: B + "logos/bfc-soccer-schools.png", icon: "spark" },
   { name: "CricTracker", icon: "eye" },
   { name: "SBL Knowledge", icon: "heart" },
   { name: "Grow With The Game", icon: "pen" },
