@@ -68,9 +68,35 @@ export default function WorksPage({ dark, onToggleDark, onNavigateHome }: WorksP
           >
             Home
           </a>
-          <a className="ea-link wk-active" href="#/works" aria-current="page">
-            <i className="ea-dot" aria-hidden="true" />
-            Works
+          <a
+            className="ea-link"
+            href="#work"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigateHome("work")
+            }}
+          >
+            Selected Work
+          </a>
+          <a
+            className="ea-link"
+            href="#process"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigateHome("process")
+            }}
+          >
+            Process
+          </a>
+          <a
+            className="ea-link"
+            href="#story"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigateHome("story")
+            }}
+          >
+            Highlights
           </a>
           <a
             className="ea-link"
@@ -82,15 +108,9 @@ export default function WorksPage({ dark, onToggleDark, onNavigateHome }: WorksP
           >
             Experience
           </a>
-          <a
-            className="ea-link"
-            href="#process"
-            onClick={(e) => {
-              e.preventDefault()
-              onNavigateHome("process")
-            }}
-          >
-            Process
+          <a className="ea-link wk-active" href="#/works" aria-current="page">
+            <i className="ea-dot" aria-hidden="true" />
+            Works
           </a>
           <a className="ea-link" href={mail}>
             Contact

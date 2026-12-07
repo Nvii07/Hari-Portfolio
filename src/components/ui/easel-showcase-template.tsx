@@ -209,7 +209,15 @@ const CLIENTS: Array<{ name: string; logo?: string; icon: keyof typeof ICON }> =
   { name: "CricTracker", logo: B + "logos/crictracker.png", icon: "eye" },
   { name: "SBL Knowledge", logo: B + "logos/sbl.png", icon: "heart" },
 ]
-const NAV = ["Works", "Start a project", "Experience", "Contact", "Process", "Archive"]
+const NAV = [
+  { label: "Home", href: "#top" },
+  { label: "Selected Work", href: "#work" },
+  { label: "Process", href: "#process" },
+  { label: "Highlights", href: "#story" },
+  { label: "Experience", href: "#experience" },
+  { label: "Works", href: "#/works", works: true, dot: true },
+  { label: "Contact", href: "#contact", mail: true },
+]
 
 // line-art doodles: one path set per icon, drawn on a 24-unit grid
 const DOODLES = [
@@ -664,29 +672,26 @@ export default function EaselShowcaseTemplate({
           Hariharan
         </a>
         <nav className="ea-links" aria-label="Main">
-          {NAV.map((l, i) => {
-            const href =
-              i === 0 || i === 5
-                ? "#/works"
-                : i === 1
-                  ? "#story"
-                  : i === 2
-                    ? "#experience"
-                    : i === 3
-                      ? mail
-                      : "#process"
-            return (
-              <a
-                key={l}
-                className="ea-link"
-                href={href}
-                onClick={i === 0 || i === 5 ? goWorks : undefined}
-              >
-                {i === 1 && <i className="ea-dot" aria-hidden="true" />}
-                {l}
-              </a>
-            )
-          })}
+          {NAV.map((item) => (
+            <a
+              key={item.label}
+              className="ea-link"
+              href={item.mail ? mail : item.href}
+              onClick={(e) => {
+                if (item.works) {
+                  goWorks(e)
+                } else if (item.href === "#work" && s1.current) {
+                  e.preventDefault()
+                  const st = s1.current
+                  const target = st.offsetTop + (st.offsetHeight - window.innerHeight) * 0.68
+                  window.scrollTo({ top: target, behavior: "smooth" })
+                }
+              }}
+            >
+              {item.dot && <i className="ea-dot" aria-hidden="true" />}
+              {item.label}
+            </a>
+          ))}
         </nav>
         <div className="ea-tools">
           <a className="ea-round" href={mail} aria-label="Write to Hariharan Sekar">
@@ -1315,8 +1320,8 @@ const CSS =
   ".ea-nav.ea-solid::before{opacity:1}" +
   ".ea-brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:-.02em;margin-right:auto}" +
   ".ea-logo{display:grid;place-items:center;color:#5fcfb8}" +
-  ".ea-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:13px;font-weight:500}" +
-  ".ea-link{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 0}" +
+  ".ea-links{display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-size:13px;font-weight:500}" +
+  ".ea-link{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 0;white-space:nowrap}" +
   ".ea-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s " + EASE + "}" +
   ".ea-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--bg)}" +
   ".ea-tools{display:flex;gap:8px;margin-left:clamp(12px,3vw,48px)}" +
