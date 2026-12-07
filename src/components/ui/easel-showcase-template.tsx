@@ -182,7 +182,7 @@ const wSrc = (idx: number) => WORKS[idx % WORKS.length].src
 // stage 1 deck, back → front (the last card is the one that rises first)
 const DECK_IMG = [0, 1, 2, 3, 4, 5, 6, 7]
 // stage 2 deck: 1st creative, info card, five creatives
-const DECK2_IMG = [8, -1, 9, 10, 11, 12, 13]
+const DECK2_IMG = [1, -1, 3, 4, 5, 20, 22]
 const AV_TOP = Array.from({ length: 16 }, (_, i) => i % 25)
 const AV_BOT = Array.from({ length: 16 }, (_, i) => (i + 9) % 25)
 const WALL = [14, 15, 16, 17, 18, 19, 20, -1, 21, 22, 23, 24, 0, 8, 6]
@@ -892,7 +892,7 @@ export default function EaselShowcaseTemplate({
                 </div>
               ) : (
                 <div key={k + "-" + j} ref={(el) => { deck2.current[j] = el }} className="ea-card ea-c2">
-                  <img src={pic(k)} alt="" width={230} height={230} draggable={false} />
+                  <img src={pic(k)} alt="" width={230} height={230} draggable={false} style={{ objectPosition: "50% 25%" }} />
                 </div>
               ),
             )}
