@@ -206,8 +206,8 @@ const CLIENTS: Array<{ name: string; logo?: string; icon: keyof typeof ICON }> =
   { name: "Bengaluru FC", logo: B + "logos/bengaluru-fc.png", icon: "globe" },
   { name: "JSW Sports", logo: B + "logos/jsw-sports.png", icon: "grid" },
   { name: "BFC Soccer Schools", logo: B + "logos/bfc-soccer-schools.png", icon: "spark" },
-  { name: "CricTracker", icon: "eye" },
-  { name: "SBL Knowledge", icon: "heart" },
+  { name: "CricTracker", logo: B + "logos/crictracker.png", icon: "eye" },
+  { name: "SBL Knowledge", logo: B + "logos/sbl.png", icon: "heart" },
   { name: "Grow With The Game", icon: "pen" },
 ]
 const NAV = ["Selected Work", "Start a project", "Experience", "Contact", "Process", "Archive"]
