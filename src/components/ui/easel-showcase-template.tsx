@@ -803,7 +803,7 @@ export default function EaselShowcaseTemplate({
                     <img src={c.logo} alt={c.name} className="ea-logo-img" />
                   ) : (
                     <>
-                      <Svg d={ICON[c.icon]} size={18} />
+                      <Svg d={ICON[c.icon]} size={24} />
                       {c.name}
                     </>
                   )}
@@ -1384,8 +1384,8 @@ const CSS =
   ".ea-mini-arrows button:disabled{opacity:.3;cursor:default}" +
   ".ea-logos{margin-top:clamp(36px,6vh,60px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}" +
   ".ea-logos-track{display:flex;width:max-content;animation:ea-marq 28s linear infinite}" +
-  ".ea-logo-item{display:inline-flex;align-items:center;gap:10px;padding:0 clamp(28px,3.4vw,50px);font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.02em;color:var(--mute);opacity:.85;white-space:nowrap}" +
-  ".ea-logo-img{height:38px;width:auto;object-fit:contain;border-radius:6px;display:block}" +
+  ".ea-logo-item{display:inline-flex;align-items:center;gap:12px;padding:0 clamp(32px,3.8vw,58px);font-size:clamp(22px,2.3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--mute);opacity:.9;white-space:nowrap}" +
+  ".ea-logo-img{height:clamp(46px,4.2vw,60px);width:auto;object-fit:contain;border-radius:8px;display:block}" +
   ".ea-dark .ea-logo-img{background:rgba(255,255,255,.92);padding:3px 8px}" +
   "@keyframes ea-marq{to{transform:translate3d(-50%,0,0)}}" +
   // whether
