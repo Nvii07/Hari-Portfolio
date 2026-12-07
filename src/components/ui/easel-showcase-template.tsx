@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
-import { PORTRAIT_URL, PROFILE, WORKS } from "@/data/portfolio"
+import { copyToClipboard, PORTRAIT_URL, PROFILE, WORKS } from "@/data/portfolio"
 
 // Easel Showcase Template — a one-page portfolio for Kedhareswer, laid out like a gallery that sells art:
 // a fanned deck of work that collapses and re-deals itself down a staircase as you scroll, a pinned
@@ -347,7 +347,13 @@ export default function EaselShowcaseTemplate({
   const [slide, setSlide] = useState(0)
   const [arc, setArc] = useState(0)
   const [liked, setLiked] = useState(false)
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null)
   const [internalDark, setInternalDark] = useState(false)
+  const copy = (kind: "email" | "phone", val: string) => {
+    void copyToClipboard(val)
+    setCopied(kind)
+    window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 1800)
+  }
   const dark = controlledDark ?? internalDark
   const toggleDark = () => {
     if (onToggleDark) onToggleDark()
@@ -1214,7 +1220,18 @@ export default function EaselShowcaseTemplate({
                 <br />
                 <span>me in person</span>
               </h3>
-              <p className="ea-small">{PROFILE.location} · {PROFILE.phone} — open to sports, brand and campaign collaborations.</p>
+              <p className="ea-small">
+                {PROFILE.location} ·{" "}
+                <button
+                  type="button"
+                  className="ea-copy-inline"
+                  title="Click to copy phone number"
+                  onClick={() => copy("phone", PROFILE.phone)}
+                >
+                  {copied === "phone" ? "Copied!" : PROFILE.phone}
+                </button>{" "}
+                — open to sports, brand and campaign collaborations.
+              </p>
               <a className="ea-btn ea-btn-w" href={mail}>
                 Let&apos;s Connect
               </a>
@@ -1246,9 +1263,15 @@ export default function EaselShowcaseTemplate({
               My craft, your brand. <span className="ea-foot-dots" aria-hidden="true">•••</span>
             </h2>
             <p className="ea-small">Hariharan Sekar is a Sports &amp; Brand Graphic Designer based in Bengaluru, India. Reach out any time:</p>
-            <a className="ea-mail" href={mail}>
+            <button
+              type="button"
+              className="ea-mail ea-copy-btn"
+              title="Click to copy email"
+              onClick={() => copy("email", email)}
+            >
               {email}
-            </a>
+              {copied === "email" && <span className="ea-copied">Copied!</span>}
+            </button>
             <div className="ea-socials">
               {[ICON.mail, ICON.globe, ICON.grid, ICON.spark].map((d, i) => (
                 <a key={i} href={mail} aria-label={["Email", "Bengaluru", "Work", "Skills"][i]}>
@@ -1287,7 +1310,15 @@ export default function EaselShowcaseTemplate({
               <a href={mail}>Email Me</a>
             </li>
             <li>
-              <a href="tel:+919003821751">{PROFILE.phone}</a>
+              <button
+                type="button"
+                className="ea-copy-link"
+                title="Click to copy phone number"
+                onClick={() => copy("phone", PROFILE.phone)}
+              >
+                {PROFILE.phone}
+                {copied === "phone" && <span className="ea-copied">Copied!</span>}
+              </button>
             </li>
           </ul>
           <p className="ea-copy">© 2026 Hariharan Sekar. All rights reserved.</p>
@@ -1566,7 +1597,10 @@ const CSS =
   ".ea-foot-grid .ea-small{max-width:280px;margin-top:12px}" +
   ".ea-foot .ea-h4{font-size:clamp(17px,1.45vw,21px)}" +
   ".ea-foot-dots{font-size:9px;letter-spacing:.1em;vertical-align:4px;margin-left:12px;padding:3px 7px;border-radius:999px;background:var(--card)}" +
-  ".ea-mail{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:500;border-bottom:1px solid var(--line)}" +
+  ".ea-mail{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;font-weight:500;border-bottom:1px solid var(--line)}" +
+  ".ea-copy-btn,.ea-copy-link{background:none;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}" +
+  ".ea-copy-inline{background:none;border:none;border-bottom:1px dashed currentColor;padding:0;color:inherit;font:inherit;cursor:pointer}" +
+  ".ea-copied{padding:2px 7px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;letter-spacing:.02em}" +
   ".ea-socials{display:flex;gap:8px;margin-top:22px}" +
   ".ea-socials a{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);transition:color .3s ease,border-color .3s ease}" +
   ".ea-foot ul{display:flex;flex-direction:column;gap:11px;font-size:12.5px}" +

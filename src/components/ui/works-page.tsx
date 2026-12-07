@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { PROFILE, WORKS, type WorkItem } from "@/data/portfolio"
+import { copyToClipboard, PROFILE, WORKS, type WorkItem } from "@/data/portfolio"
 
 export interface WorksPageProps {
   dark: boolean
@@ -12,6 +12,13 @@ type FilterKey = "all" | "Matchday & Club" | "Campaign & Wide"
 export default function WorksPage({ dark, onToggleDark, onNavigateHome }: WorksPageProps) {
   const [filter, setFilter] = useState<FilterKey>("all")
   const [active, setActive] = useState<number | null>(null)
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null)
+
+  const copy = (kind: "email" | "phone", val: string) => {
+    void copyToClipboard(val)
+    setCopied(kind)
+    window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 1800)
+  }
 
   const filtered: WorkItem[] =
     filter === "all" ? WORKS : WORKS.filter((w) => w.category === filter)
@@ -221,8 +228,12 @@ export default function WorksPage({ dark, onToggleDark, onNavigateHome }: WorksP
             <span> · {PROFILE.title} · {PROFILE.location}</span>
           </div>
           <div className="wk-foot-links">
-            <a href={mail}>{PROFILE.email}</a>
-            <a href="tel:+919003821751">{PROFILE.phone}</a>
+            <button type="button" title="Click to copy email" onClick={() => copy("email", PROFILE.email)}>
+              {copied === "email" ? `Copied: ${PROFILE.email}` : PROFILE.email}
+            </button>
+            <button type="button" title="Click to copy phone number" onClick={() => copy("phone", PROFILE.phone)}>
+              {copied === "phone" ? `Copied: ${PROFILE.phone}` : PROFILE.phone}
+            </button>
             <button type="button" onClick={() => onNavigateHome()}>
               Home
             </button>
